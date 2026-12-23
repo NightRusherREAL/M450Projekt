@@ -1,8 +1,8 @@
 # M450 Gruppenarbeit – Testauftrag Bibliothek Musterstadt
 
 **Gruppe:** _Name der Gruppe_
-**Mitglieder:** _Vorname Name, Vorname Name, Vorname Name_
-**Gewähltes Unit-Testing-Framework:** _MSTest oder xUnit_ (das nicht verwendete Projekt dürfen Sie löschen)
+**Mitglieder:** Nevio, _Vorname Name_, _Vorname Name_
+**Gewähltes Unit-Testing-Framework:** xUnit (gleiches Framework wie in den Acceptance- und End-to-End-Tests)
 
 ---
 
