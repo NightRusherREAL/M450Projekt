@@ -63,3 +63,6 @@ nunit-*.xml
 TestResults/
 StrykerOutput/
 coveragereport/
+
+# Von Reqnroll beim Build automatisch generierter Code
+*.feature.cs
