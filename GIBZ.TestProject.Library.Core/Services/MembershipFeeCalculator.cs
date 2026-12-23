@@ -1,0 +1,15 @@
+namespace GIBZ.TestProject.Library.Core.Services;
+
+/// <summary>
+/// Berechnet den Jahresbeitrag eines Mitglieds anhand des Alters (Anforderung A11).
+/// </summary>
+public class MembershipFeeCalculator
+{
+    /// <summary>
+    /// Gibt den Jahresbeitrag in CHF für das angegebene Alter zurück.
+    /// </summary>
+    public decimal GetAnnualFee(int age)
+    {
+        throw new NotImplementedException();
+    }
+}
