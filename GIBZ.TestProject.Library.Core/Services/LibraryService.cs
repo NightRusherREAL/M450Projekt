@@ -198,7 +198,7 @@ public class LibraryService
     /// </summary>
     private static bool IsBlocked(Member member)
     {
-        return member.OpenFees > FeeLimit;
+        return member.OpenFees >= FeeLimit;
     }
 
     /// <summary>
