@@ -14,7 +14,7 @@ public class FeeCalculator : IFeeCalculator
     public decimal CalculateFee(Loan loan, Member member, MediumType mediumType, DateOnly returnDate)
     {
         decimal fee = 0;
-        var daysLate = returnDate.DayNumber - loan.DueDate.DayNumber + 1;
+        var daysLate = returnDate.DayNumber - loan.DueDate.DayNumber;
 
         if (daysLate > 0)
         {
