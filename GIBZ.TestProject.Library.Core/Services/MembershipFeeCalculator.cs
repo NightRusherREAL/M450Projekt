@@ -10,6 +10,11 @@ public class MembershipFeeCalculator
     /// </summary>
     public decimal GetAnnualFee(int age)
     {
+        if (age < 0 || age > 120)
+        {
+            throw new ArgumentOutOfRangeException(nameof(age));
+        }
+
         if (age <= 15)
         {
             return 0.00m;
