@@ -55,7 +55,7 @@ public class AusleiheModel : PageModel
             var medium = this.libraryService.FindMedium(this.MediumId);
             this.Success = $"«{medium?.Title}» wurde an {member.Name} ausgeliehen. Rückgabe bis {loan.DueDate:dd.MM.yyyy}.";
         }
-        catch (LibraryException ex)
+        catch (Exception ex) when (ex is LibraryException or KeyNotFoundException)
         {
             this.Error = ex.Message;
         }
