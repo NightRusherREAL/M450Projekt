@@ -64,4 +64,23 @@ public class MembershipFeeCalculatorTests
         // Assert
         Assert.Equal(50.00m, fee);
     }
+
+    /// <summary>
+    /// A11: Mitglieder ab 65 Jahren bezahlen CHF 30.00.
+    /// </summary>
+    [Theory]
+    [InlineData(65)]   // Testdaten: Grenzwert (erstes Jahr mit CHF 30.00)
+    [InlineData(80)]   // Testdaten: normal
+    [InlineData(120)]  // Testdaten: Grenzwert und extrem (höchstes erlaubtes Alter)
+    public void GetAnnualFee_AgeSixtyFiveOrOlder_ReturnsThirty(int age)
+    {
+        // Arrange
+        var calculator = new MembershipFeeCalculator();
+
+        // Act
+        var fee = calculator.GetAnnualFee(age);
+
+        // Assert
+        Assert.Equal(30.00m, fee);
+    }
 }
