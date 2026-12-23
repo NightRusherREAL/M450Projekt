@@ -1,3 +1,5 @@
+// Startpunkt der Webapplikation: registriert alle Dienste (Dependency Injection),
+// lädt die Testdaten aus SeedData und startet den Webserver.
 using GIBZ.TestProject.Library.Core.Data;
 using GIBZ.TestProject.Library.Core.Services;
 

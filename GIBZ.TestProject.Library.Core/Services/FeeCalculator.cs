@@ -2,8 +2,15 @@ using GIBZ.TestProject.Library.Core.Models;
 
 namespace GIBZ.TestProject.Library.Core.Services;
 
+/// <summary>
+/// Berechnet die Mahngebühr, wenn ein Medium zu spät zurückgegeben wird (Anforderung A06).
+/// </summary>
 public class FeeCalculator : IFeeCalculator
 {
+    /// <summary>
+    /// Berechnet die Gebühr: Tage zu spät mal Tagesansatz (DVD 1.00, sonst 0.50),
+    /// Kinder bezahlen die Hälfte, höchstens CHF 20.00.
+    /// </summary>
     public decimal CalculateFee(Loan loan, Member member, MediumType mediumType, DateOnly returnDate)
     {
         decimal fee = 0;

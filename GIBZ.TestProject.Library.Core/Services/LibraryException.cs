@@ -6,6 +6,7 @@ namespace GIBZ.TestProject.Library.Core.Services;
 /// </summary>
 public class LibraryException : Exception
 {
+    /// <summary>Erstellt die Exception mit einer verständlichen Fehlermeldung.</summary>
     public LibraryException(string message) : base(message)
     {
     }

@@ -7,6 +7,7 @@ namespace GIBZ.TestProject.Library.Core.Data;
 /// </summary>
 public static class SeedData
 {
+    /// <summary>Erstellt die 8 Testmitglieder (Kinder, Erwachsene, Mitglieder mit offenen Gebühren).</summary>
     public static List<Member> CreateMembers()
     {
         return new List<Member>
@@ -22,6 +23,7 @@ public static class SeedData
         };
     }
 
+    /// <summary>Erstellt die Testmedien (Bücher 1xx, DVDs 2xx, Zeitschriften 3xx).</summary>
     public static List<Medium> CreateMedia()
     {
         return new List<Medium>
@@ -44,6 +46,7 @@ public static class SeedData
         };
     }
 
+    /// <summary>Erstellt die Testausleihen. Alle Daten werden relativ zu «today» berechnet.</summary>
     public static List<Loan> CreateLoans(DateOnly today)
     {
         return new List<Loan>

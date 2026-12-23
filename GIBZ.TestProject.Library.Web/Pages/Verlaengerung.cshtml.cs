@@ -4,10 +4,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GIBZ.TestProject.Library.Web.Pages;
 
+/// <summary>
+/// Seite «Verlängerung»: Die Ausleihe eines Mediums wird verlängert (A05).
+/// </summary>
 public class VerlaengerungModel : PageModel
 {
     private readonly LibraryService libraryService;
 
+    /// <summary>
+    /// Bekommt den LibraryService über Dependency Injection.
+    /// </summary>
     public VerlaengerungModel(LibraryService libraryService)
     {
         this.libraryService = libraryService;
@@ -20,10 +26,17 @@ public class VerlaengerungModel : PageModel
 
     public string? Error { get; private set; }
 
+    /// <summary>
+    /// Wird beim Öffnen der Seite aufgerufen. Zeigt nur das leere Formular an.
+    /// </summary>
     public void OnGet()
     {
     }
 
+    /// <summary>
+    /// Wird beim Klick auf «Verlängern» aufgerufen. Verlängert die Ausleihe
+    /// und zeigt die neue Rückgabefrist oder eine Fehlermeldung an.
+    /// </summary>
     public IActionResult OnPost()
     {
         try

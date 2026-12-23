@@ -5,11 +5,17 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GIBZ.TestProject.Library.Web.Pages;
 
+/// <summary>
+/// Seite «Mitgliederkonto»: Zeigt Daten, Gebühren und aktive Ausleihen eines Mitglieds (A10).
+/// </summary>
 public class KontoModel : PageModel
 {
     private readonly LibraryService libraryService;
     private readonly IDateProvider dateProvider;
 
+    /// <summary>
+    /// Bekommt LibraryService und IDateProvider über Dependency Injection.
+    /// </summary>
     public KontoModel(LibraryService libraryService, IDateProvider dateProvider)
     {
         this.libraryService = libraryService;
@@ -25,6 +31,9 @@ public class KontoModel : PageModel
 
     public string? Error { get; private set; }
 
+    /// <summary>
+    /// Lädt das Mitglied und seine aktiven Ausleihen. Bei unbekannter Nummer wird eine Fehlermeldung gesetzt.
+    /// </summary>
     public void OnGet()
     {
         if (this.MemberId == null)
@@ -42,7 +51,13 @@ public class KontoModel : PageModel
         this.Loans = this.libraryService.GetActiveLoans(this.Member.Id);
     }
 
+    /// <summary>
+    /// Hilfsmethode für die Tabelle: Titel zu einer Mediennummer.
+    /// </summary>
     public string TitleOf(int mediumId) => this.libraryService.FindMedium(mediumId)?.Title ?? "?";
 
+    /// <summary>
+    /// Hilfsmethode für die Tabelle: Anzahl Tage, die eine Ausleihe überfällig ist (mindestens 0).
+    /// </summary>
     public int DaysOverdue(Loan loan) => Math.Max(0, this.dateProvider.Today.DayNumber - loan.DueDate.DayNumber);
 }
