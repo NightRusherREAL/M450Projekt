@@ -96,7 +96,7 @@ public class LibraryService
         return mediumType switch
         {
             MediumType.Book => 28,
-            MediumType.Dvd => 14,
+            MediumType.Dvd => 7,
             MediumType.Magazine => 14,
             _ => throw new ArgumentOutOfRangeException(nameof(mediumType))
         };
