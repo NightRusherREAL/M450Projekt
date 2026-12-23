@@ -124,7 +124,7 @@ public class LibraryService
         var activeLoans = this.loanRepository.GetActiveByMember(memberId);
         var maxLoans = member.IsChild ? MaxLoansChild : MaxLoansAdult;
 
-        if (activeLoans.Count > maxLoans)
+        if (activeLoans.Count >= maxLoans)
         {
             throw new LibraryException($"Ausleihlimit von {maxLoans} Medien erreicht.");
         }
