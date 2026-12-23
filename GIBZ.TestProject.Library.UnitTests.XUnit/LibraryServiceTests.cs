@@ -135,6 +135,26 @@ public class LibraryServiceTests
     }
 
     /// <summary>
+    /// A01: Auch die Treffer einer Suche sind alphabetisch nach Titel sortiert.
+    /// Ergänzt nach dem Mutation Testing: Stryker hat gezeigt, dass OrderBy durch OrderByDescending
+    /// ersetzt werden konnte, ohne dass ein Test fehlschlug.
+    /// </summary>
+    [Fact]
+    public void Search_SearchTermWithSeveralHits_ReturnsHitsSortedByTitle()
+    {
+        // Arrange
+        // Testdaten: normal ("e" kommt bei allen drei Medien im Titel oder Autor vor)
+        this.SetupSearchMedia();
+        var expectedTitles = new List<string> { "Clean Code", "Heidi", "Momo" };
+
+        // Act
+        var result = this.libraryService.Search("e");
+
+        // Assert
+        Assert.Equal(expectedTitles, result.Select(m => m.Title).ToList());
+    }
+
+    /// <summary>
     /// A01: Ein Suchbegriff ohne Treffer liefert eine leere Liste.
     /// </summary>
     [Fact]
@@ -266,6 +286,7 @@ public class LibraryServiceTests
     [Theory]
     [InlineData(AdultAge, 4)]  // Testdaten: Grenzwert (Erwachsener, ein Medium unter dem Limit)
     [InlineData(ChildAge, 2)]  // Testdaten: Grenzwert (Kind, ein Medium unter dem Limit)
+    [InlineData(16, 4)]        // Testdaten: Grenzwert (16 Jahre = erwachsen, darf das 5. Medium ausleihen)
     [InlineData(AdultAge, 0)]  // Testdaten: normal (noch nichts ausgeliehen)
     public void Borrow_BelowLoanLimit_AddsLoan(int age, int activeLoans)
     {
