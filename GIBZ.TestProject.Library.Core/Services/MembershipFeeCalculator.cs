@@ -15,6 +15,11 @@ public class MembershipFeeCalculator
             return 0.00m;
         }
 
-        return 20.00m;
+        if (age <= 25)
+        {
+            return 20.00m;
+        }
+
+        return 50.00m;
     }
 }
