@@ -1,0 +1,13 @@
+@page
+@model AusleiheModel
+@{
+    ViewData["Title"] = "Ausleihe";
+}
+<form method="post" id="borrowForm">
+    <label for="memberId">Mitgliedsnummer</label>
+    <input type="number" id="memberId" name="MemberId" value="@(Model.MemberId == 0 ? "" : Model.MemberId)" />
+    <label for="mediumId">Mediennummer</label>
+    <input type="number" id="mediumId" name="MediumId" value="@(Model.MediumId == 0 ? "" : Model.MediumId)" />
+    <button type="submit" id="borrowButton">Ausleihen</button>
+</form>
+<partial name="_Message" model="(Model.Success, Model.Error)" />

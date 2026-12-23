@@ -1,0 +1,11 @@
+@page
+@model RueckgabeModel
+@{
+    ViewData["Title"] = "Rückgabe";
+}
+<form method="post" id="returnForm">
+    <label for="mediumId">Mediennummer</label>
+    <input type="number" id="mediumId" name="MediumId" value="@(Model.MediumId == 0 ? "" : Model.MediumId)" />
+    <button type="submit" id="returnButton">Zurückgeben</button>
+</form>
+<partial name="_Message" model="(Model.Success, Model.Error)" />

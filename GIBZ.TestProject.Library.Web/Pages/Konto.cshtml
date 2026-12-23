@@ -1,0 +1,38 @@
+@page
+@model KontoModel
+@{
+    ViewData["Title"] = "Mitgliederkonto";
+}
+<form method="get" id="accountForm">
+    <label for="memberId">Mitgliedsnummer</label>
+    <input type="number" id="memberId" name="memberId" value="@Model.MemberId" />
+    <button type="submit" id="accountButton">Anzeigen</button>
+</form>
+<partial name="_Message" model="((string?)null, Model.Error)" />
+
+@if (Model.Member != null)
+{
+    <section id="account">
+        <p>Mitglied: <span id="memberName">@Model.Member.Name</span> (<span id="memberCategory">@(Model.Member.IsChild ? "Kind" : "Erwachsen")</span>)</p>
+        <p>Offene Gebühren: CHF <span id="openFees">@Model.Member.OpenFees.ToString("0.00")</span></p>
+
+        <table id="loanTable">
+            <thead>
+                <tr><th>Nr.</th><th>Titel</th><th>Ausgeliehen am</th><th>Fällig am</th><th>Verlängerungen</th><th>Tage überfällig</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var loan in Model.Loans)
+            {
+                <tr class="loan">
+                    <td>@loan.MediumId</td>
+                    <td class="title">@Model.TitleOf(loan.MediumId)</td>
+                    <td class="loanDate">@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+                    <td class="dueDate">@loan.DueDate.ToString("dd.MM.yyyy")</td>
+                    <td class="extensions">@loan.ExtensionCount</td>
+                    <td class="daysOverdue">@Model.DaysOverdue(loan)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </section>
+}

@@ -1,0 +1,17 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #222; background: #f6f6f4; }
+header { background: #2f4f4f; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 32px; }
+.brand { font-weight: bold; font-size: 1.2em; }
+nav a { color: #fff; margin-right: 18px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main { padding: 16px 24px; max-width: 960px; }
+form { background: #fff; padding: 12px 16px; border: 1px solid #ddd; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+input { padding: 6px 8px; border: 1px solid #aaa; }
+button { padding: 6px 14px; background: #2f4f4f; color: #fff; border: 0; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; background: #fff; margin-top: 12px; }
+th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+th { background: #e9ecea; }
+tr.loaned .status { color: #a33; }
+tr.available .status { color: #286; }
+.message { margin-top: 12px; padding: 10px 14px; }
+.message.success { background: #e3f4e8; border: 1px solid #8c8; }
+.message.error { background: #f8e3e3; border: 1px solid #c88; }

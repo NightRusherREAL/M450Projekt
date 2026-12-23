@@ -1,0 +1,9 @@
+@model (string? Success, string? Error)
+@if (!string.IsNullOrEmpty(Model.Success))
+{
+    <div id="message" class="message success">@Model.Success</div>
+}
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div id="message" class="message error">@Model.Error</div>
+}

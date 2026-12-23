@@ -55,3 +55,11 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Zusaetzlich aus der Vorlage der Lehrperson
+.vs/
+.idea/
+*.user
+TestResults/
+StrykerOutput/
+coveragereport/

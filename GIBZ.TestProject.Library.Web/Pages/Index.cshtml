@@ -1,0 +1,31 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Mediensuche";
+}
+<form method="get" id="searchForm">
+    <label for="searchTerm">Titel oder Autor</label>
+    <input type="text" id="searchTerm" name="searchTerm" value="@Model.SearchTerm" />
+    <button type="submit" id="searchButton">Suchen</button>
+</form>
+
+<p id="resultCount">@Model.Results.Count Treffer</p>
+
+<table id="resultTable">
+    <thead>
+        <tr><th>Nr.</th><th>Titel</th><th>Autor</th><th>Typ</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var medium in Model.Results)
+    {
+        var available = Model.IsAvailable(medium.Id);
+        <tr class="medium @(available ? "available" : "loaned")">
+            <td>@medium.Id</td>
+            <td class="title">@medium.Title</td>
+            <td class="author">@medium.Author</td>
+            <td class="type">@IndexModel.TypeName(medium.Type)</td>
+            <td class="status">@(available ? "Verfügbar" : "Ausgeliehen")</td>
+        </tr>
+    }
+    </tbody>
+</table>

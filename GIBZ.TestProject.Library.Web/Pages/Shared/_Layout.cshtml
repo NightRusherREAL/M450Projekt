@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Bibliothek Musterstadt</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">Bibliothek Musterstadt</div>
+        <nav id="mainNav">
+            <a id="navSearch" href="/">Suche</a>
+            <a id="navBorrow" href="/Ausleihe">Ausleihe</a>
+            <a id="navExtend" href="/Verlaengerung">Verlängerung</a>
+            <a id="navReturn" href="/Rueckgabe">Rückgabe</a>
+            <a id="navAccount" href="/Konto">Mitgliederkonto</a>
+        </nav>
+    </header>
+    <main>
+        <h1>@ViewData["Title"]</h1>
+        @RenderBody()
+    </main>
+</body>
+</html>

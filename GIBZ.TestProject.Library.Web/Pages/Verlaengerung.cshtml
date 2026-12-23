@@ -1,0 +1,11 @@
+@page
+@model VerlaengerungModel
+@{
+    ViewData["Title"] = "Verlängerung";
+}
+<form method="post" id="extendForm">
+    <label for="mediumId">Mediennummer</label>
+    <input type="number" id="mediumId" name="MediumId" value="@(Model.MediumId == 0 ? "" : Model.MediumId)" />
+    <button type="submit" id="extendButton">Verlängern</button>
+</form>
+<partial name="_Message" model="(Model.Success, Model.Error)" />
