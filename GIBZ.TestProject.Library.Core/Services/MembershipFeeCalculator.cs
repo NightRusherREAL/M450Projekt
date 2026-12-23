@@ -10,6 +10,6 @@ public class MembershipFeeCalculator
     /// </summary>
     public decimal GetAnnualFee(int age)
     {
-        throw new NotImplementedException();
+        return 0.00m;
     }
 }
