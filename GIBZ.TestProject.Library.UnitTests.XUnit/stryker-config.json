@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "mutate": [
+      "**/Services/*.cs",
+      "**/Models/*.cs"
+    ],
+    "reporters": [ "html", "json", "cleartext", "progress" ]
+  }
+}
