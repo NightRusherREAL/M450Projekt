@@ -10,6 +10,11 @@ public class MembershipFeeCalculator
     /// </summary>
     public decimal GetAnnualFee(int age)
     {
-        return 0.00m;
+        if (age <= 15)
+        {
+            return 0.00m;
+        }
+
+        return 20.00m;
     }
 }
