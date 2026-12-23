@@ -42,4 +42,12 @@ Tragen Sie zu jedem Kriterium ein, **wo** die Lehrperson den Nachweis findet (Da
 
 | Fehler-ID | Anforderung | Kurzbeschreibung | Gefunden durch Testfall |
 |---|---|---|---|
-| | | | |
+| F-01 | A04 | DVD-Ausleihdauer beträgt 14 statt 7 Tage | TF-019 |
+| F-02 | A01 | Suche nach Titel beachtet Gross-/Kleinschreibung | TF-010, TF-040, TF-047 |
+| F-03 | A03 | Ausleihlimit erlaubt ein Medium zu viel (6 statt 5 bzw. 4 statt 3) | TF-017, TF-043 |
+| F-04 | A05 | Verlängerung rechnet ab heute statt ab der bisherigen Rückgabefrist | TF-020, TF-045 |
+| F-05 | A06 | Rückgabe am Tag der Frist kostet bereits Gebühr (immer 1 Tag zu viel) | TF-001, TF-003, TF-004, TF-046 |
+| F-06 | A07 | Sperre greift erst über CHF 10.00 statt ab CHF 10.00 | TF-026, TF-028, TF-044 |
+| F-07 | A09 | Unbekannte Mediennummer bei der Ausleihe zeigt Fehlerseite statt Meldung | TF-049 |
+
+Details mit Reproduktionsschritten: `Dokumentation/Traceability Matrix und Testprotokoll.xlsx`, Blatt «Fehlerliste».
