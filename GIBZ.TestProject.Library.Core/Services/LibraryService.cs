@@ -51,7 +51,7 @@ public class LibraryService
         }
 
         return media
-            .Where(m => m.Title.Contains(searchTerm) || m.Author.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+            .Where(m => m.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) || m.Author.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
             .OrderBy(m => m.Title)
             .ToList();
     }
