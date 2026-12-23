@@ -169,7 +169,7 @@ public class LibraryService
             throw new LibraryException($"Das Medium wurde bereits {MaxExtensions} Mal verlängert.");
         }
 
-        loan.DueDate = today.AddDays(this.GetLoanPeriodInDays(medium.Type));
+        loan.DueDate = loan.DueDate.AddDays(this.GetLoanPeriodInDays(medium.Type));
         loan.ExtensionCount++;
         return loan;
     }
