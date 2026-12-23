@@ -83,4 +83,24 @@ public class MembershipFeeCalculatorTests
         // Assert
         Assert.Equal(30.00m, fee);
     }
+
+    /// <summary>
+    /// A11: Ein Alter unter 0 oder über 120 führt zu einer ArgumentOutOfRangeException.
+    /// </summary>
+    [Theory]
+    [InlineData(-1)]            // Testdaten: Grenzwert und abnormal (knapp unter 0)
+    [InlineData(121)]           // Testdaten: Grenzwert und abnormal (knapp über 120)
+    [InlineData(int.MinValue)]  // Testdaten: extrem und abnormal (kleinste mögliche Zahl)
+    [InlineData(int.MaxValue)]  // Testdaten: extrem und abnormal (grösste mögliche Zahl)
+    public void GetAnnualFee_AgeOutOfRange_ThrowsArgumentOutOfRangeException(int age)
+    {
+        // Arrange
+        var calculator = new MembershipFeeCalculator();
+
+        // Act
+        Action action = () => calculator.GetAnnualFee(age);
+
+        // Assert
+        Assert.Throws<ArgumentOutOfRangeException>(action);
+    }
 }
