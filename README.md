@@ -1,7 +1,7 @@
 # M450 Gruppenarbeit – Testauftrag Bibliothek Musterstadt
 
-**Gruppe:** _Name der Gruppe_
-**Mitglieder:** Nevio, _Vorname Name_, _Vorname Name_
+**Gruppe:** NCN Bibliothek
+**Mitglieder:** Nevio, Cyril, Nelio
 **Gewähltes Unit-Testing-Framework:** xUnit (gleiches Framework wie in den Acceptance- und End-to-End-Tests)
 
 ---
