@@ -13,6 +13,7 @@ namespace GIBZ.TestProject.Library.UnitTests.XUnit;
 /// </summary>
 public class LibraryServiceTests
 {
+    #region Variables
     // Nummern, die in den meisten Tests verwendet werden.
     private const int MemberId = 1;
     private const int MediumId = 101;
@@ -55,7 +56,8 @@ public class LibraryServiceTests
             this.feeCalculatorMock.Object,
             this.dateProviderMock.Object);
     }
-
+    #endregion
+    #region Mediensuche
     // ---------------------------------------------------------------
     // A01 Mediensuche
     // ---------------------------------------------------------------
@@ -171,6 +173,8 @@ public class LibraryServiceTests
         Assert.Empty(result);
     }
 
+    #endregion
+    #region Ausleihe
     // ---------------------------------------------------------------
     // A02 Ausleihe
     // ---------------------------------------------------------------
@@ -252,6 +256,8 @@ public class LibraryServiceTests
         this.loanRepositoryMock.Verify(r => r.Add(It.IsAny<Loan>()), Times.Never);
     }
 
+    #endregion
+    #region Ausleihlimit
     // ---------------------------------------------------------------
     // A03 Ausleihlimit
     // ---------------------------------------------------------------
@@ -301,7 +307,8 @@ public class LibraryServiceTests
         // Assert
         this.loanRepositoryMock.Verify(r => r.Add(It.IsAny<Loan>()), Times.Once);
     }
-
+    #endregion
+    #region Ausleihdauer
     // ---------------------------------------------------------------
     // A04 Ausleihdauer
     // ---------------------------------------------------------------
@@ -325,7 +332,8 @@ public class LibraryServiceTests
         // Assert
         Assert.Equal(Today.AddDays(loanPeriodInDays), loan.DueDate);
     }
-
+    #endregion
+    #region Verlängerung
     // ---------------------------------------------------------------
     // A05 Verlängerung
     // ---------------------------------------------------------------
@@ -443,7 +451,8 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<LibraryException>(action);
     }
-
+    #endregion
+    #region Sperre
     // ---------------------------------------------------------------
     // A07 Sperre
     // ---------------------------------------------------------------
@@ -505,7 +514,8 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<LibraryException>(action);
     }
-
+    #endregion
+    #region Rückgabe
     // ---------------------------------------------------------------
     // A08 Rückgabe
     // ---------------------------------------------------------------
@@ -590,7 +600,8 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<LibraryException>(action);
     }
-
+    #endregion
+    #region Fehlerbehandlung
     // ---------------------------------------------------------------
     // A09 Fehlerbehandlung (in der Fachlogik: KeyNotFoundException)
     // ---------------------------------------------------------------
@@ -628,7 +639,8 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<KeyNotFoundException>(action);
     }
-
+    #endregion
+    #region Hilfsmethoden
     // ---------------------------------------------------------------
     // Hilfsmethoden: richten die Mocks für einen Test ein
     // ---------------------------------------------------------------
@@ -690,3 +702,4 @@ public class LibraryServiceTests
         this.mediumRepositoryMock.Setup(r => r.GetAll()).Returns(media);
     }
 }
+    #endregion
