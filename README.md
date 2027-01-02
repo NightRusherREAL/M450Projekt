@@ -3,7 +3,7 @@
 **Gruppe:** NCN Bibliothek
 **Mitglieder:** Nevio, Cyril, Nelio
 **Gewähltes Unit-Testing-Framework:** xUnit (gleiches Framework wie in den Acceptance- und End-to-End-Tests)
-**Branch mit der Abgabe:** `testauftrag`
+**Branch mit der Abgabe:** `main`
 
 ---
 
