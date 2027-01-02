@@ -332,6 +332,25 @@ public class LibraryServiceTests
         // Assert
         Assert.Equal(Today.AddDays(loanPeriodInDays), loan.DueDate);
     }
+
+    /// <summary>
+    /// A04: Für eine Medienart, die es nicht gibt, gibt es keine Ausleihdauer.
+    /// Die Methode wirft dann eine ArgumentOutOfRangeException, statt eine falsche Rückgabefrist zu berechnen.
+    /// Ergänzt nach der Code-Coverage-Messung: Das war die einzige nicht getestete Verzweigung der Fachlogik.
+    /// </summary>
+    [Fact]
+    public void GetLoanPeriodInDays_UnknownMediumType_ThrowsArgumentOutOfRangeException()
+    {
+        // Arrange
+        // Testdaten: abnormal (99 ist keine gültige Medienart, das Enum kennt nur Book, Dvd und Magazine)
+        var unknownMediumType = (MediumType)99;
+
+        // Act
+        Action action = () => this.libraryService.GetLoanPeriodInDays(unknownMediumType);
+
+        // Assert
+        Assert.Throws<ArgumentOutOfRangeException>(action);
+    }
     #endregion
     #region Verlängerung
     // ---------------------------------------------------------------
@@ -514,6 +533,26 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<LibraryException>(action);
     }
+
+    /// <summary>
+    /// A07: Bei einem gesperrten Mitglied darf keine Ausleihe gespeichert werden.
+    /// </summary>
+    [Fact]
+    public void Borrow_OpenFeesTenOrMore_DoesNotAddLoan()
+    {
+        // Arrange
+        // Testdaten: Grenzwert (genau CHF 10.00)
+        this.SetupMember(AdultAge, 10.00m);
+        this.SetupMedium(MediumType.Book);
+
+        // Act
+        // Record.Exception fängt die Exception ab, damit der Test danach weiterläuft.
+        Record.Exception(() => this.libraryService.Borrow(MemberId, MediumId));
+
+        // Assert
+        // Verify: Add darf nie aufgerufen worden sein.
+        this.loanRepositoryMock.Verify(r => r.Add(It.IsAny<Loan>()), Times.Never);
+    }
     #endregion
     #region Rückgabe
     // ---------------------------------------------------------------
@@ -600,6 +639,27 @@ public class LibraryServiceTests
         // Assert
         Assert.Throws<LibraryException>(action);
     }
+
+    /// <summary>
+    /// A08: Ist das Medium nicht ausgeliehen, darf auch keine Mahngebühr berechnet werden.
+    /// </summary>
+    [Fact]
+    public void Return_MediumNotLoaned_DoesNotCallFeeCalculator()
+    {
+        // Arrange
+        // Testdaten: abnormal (es gibt keine Ausleihe zu diesem Medium)
+        this.SetupMedium(MediumType.Book);
+
+        // Act
+        // Record.Exception fängt die Exception ab, damit der Test danach weiterläuft.
+        Record.Exception(() => this.libraryService.Return(MediumId));
+
+        // Assert
+        // Verify: CalculateFee darf nie aufgerufen worden sein.
+        this.feeCalculatorMock.Verify(
+            f => f.CalculateFee(It.IsAny<Loan>(), It.IsAny<Member>(), It.IsAny<MediumType>(), It.IsAny<DateOnly>()),
+            Times.Never);
+    }
     #endregion
     #region Fehlerbehandlung
     // ---------------------------------------------------------------
@@ -638,6 +698,71 @@ public class LibraryServiceTests
 
         // Assert
         Assert.Throws<KeyNotFoundException>(action);
+    }
+
+    /// <summary>
+    /// A09: Die Seite «Ausleihe» fragt zuerst mit FindMember nach dem Mitglied. Bei einer unbekannten Nummer
+    /// muss null zurückkommen, damit die Seite eine Meldung anzeigt statt einer Fehlerseite.
+    /// </summary>
+    [Fact]
+    public void FindMember_UnknownMemberNumber_ReturnsNull()
+    {
+        // Arrange
+        // Testdaten: abnormal (es gibt nur Mitglied 1, Mitglied 999 gibt es nicht)
+        this.SetupMember(AdultAge, 0m);
+
+        // Act
+        var member = this.libraryService.FindMember(UnknownId);
+
+        // Assert
+        Assert.Null(member);
+    }
+
+    /// <summary>
+    /// A09: Die Weboberfläche zeigt den Text der KeyNotFoundException als Fehlermeldung an.
+    /// Der Text muss darum verständlich sein und die unbekannte Mediennummer nennen.
+    /// </summary>
+    [Fact]
+    public void Borrow_UnknownMedium_ExceptionMessageNamesMediumNumber()
+    {
+        // Arrange
+        // Testdaten: abnormal (Medium 999 gibt es nicht, der Mock liefert null)
+        this.SetupMember(AdultAge, 0m);
+
+        // Act
+        var exception = Record.Exception(() => this.libraryService.Borrow(MemberId, UnknownId));
+
+        // Assert
+        Assert.Equal("Medium 999 existiert nicht.", exception?.Message);
+    }
+    #endregion
+    #region Mitgliederkonto
+    // ---------------------------------------------------------------
+    // A10 Mitgliederkonto
+    // ---------------------------------------------------------------
+
+    /// <summary>
+    /// A10: Das Mitgliederkonto zeigt alle aktiven Ausleihen. GetActiveLoans muss sie aus dem Repository liefern.
+    /// Ergänzt nach dem Mutation Testing: Stryker hat gezeigt, dass GetActiveLoans von keinem Unit Test ausgeführt wurde.
+    /// </summary>
+    [Fact]
+    public void GetActiveLoans_MemberWithTwoLoans_ReturnsBothLoans()
+    {
+        // Arrange
+        // Testdaten: normal (Mitglied hat 2 aktive Ausleihen, eine davon ist überfällig)
+        var loans = new List<Loan>
+        {
+            new Loan { MemberId = MemberId, MediumId = 101, DueDate = Today.AddDays(5) },
+            new Loan { MemberId = MemberId, MediumId = 201, DueDate = Today.AddDays(-2) }
+        };
+        // Setup mit Rückgabewert: Der Ausleihen-Mock liefert für dieses Mitglied genau diese 2 Ausleihen.
+        this.loanRepositoryMock.Setup(r => r.GetActiveByMember(MemberId)).Returns(loans);
+
+        // Act
+        var result = this.libraryService.GetActiveLoans(MemberId);
+
+        // Assert
+        Assert.Equal(loans, result);
     }
     #endregion
     #region Hilfsmethoden
