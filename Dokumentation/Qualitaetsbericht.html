@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Quelle des Qualitätsberichts. PDF erstellen: in Chrome öffnen, Drucken, «Als PDF speichern», Format A4, ohne Kopf- und Fusszeilen. -->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Qualitätsbericht – Bibliothek Musterstadt</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size: 9.2pt; line-height: 1.3; color: #1f1f1f; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1mm 0; color: #2F4F4F; }
+  .meta { font-size: 8.4pt; color: #555; margin-bottom: 2.5mm; border-bottom: 1.5px solid #2F4F4F; padding-bottom: 1.5mm; }
+  h2 { font-size: 10.8pt; margin: 3mm 0 1.2mm 0; color: #2F4F4F; }
+  p { margin: 0 0 1.3mm 0; }
+  ul { margin: 0 0 1.3mm 0; padding-left: 4.5mm; }
+  li { margin: 0 0 0.6mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1.6mm 0; font-size: 8.8pt; }
+  th, td { border: 1px solid #b8c4c4; padding: 0.7mm 1.6mm; text-align: left; vertical-align: top; }
+  th { background: #2F4F4F; color: #fff; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  td.c { text-align: center; font-weight: 600; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #eef2f2; padding: 0 0.6mm; }
+  .box { background: #f3f6f6; border-left: 3px solid #5F7F7F; padding: 1.2mm 2mm; margin: 0 0 1.4mm 0; }
+  b { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Qualitätsbericht – Bibliothek Musterstadt</h1>
+<div class="meta">Gruppe NCN Bibliothek (Nevio, Cyril, Nelio) · Messung am 02.01.2027 auf Commit <code>a5f4e8e</code> (Branch testauftrag), Vergleich mit Commit <code>44e9c5b</code> ·
+Werkzeuge: Coverlet und ReportGenerator, Stryker.NET 5.2.0, Roslyn-Regel CA1502 (gleiche Berechnung wie Visual Studio «Codemetriken berechnen»)</div>
+
+<h2>1 Code Coverage (Projekt Core)</h2>
+<table>
+  <tr><th>Messgrösse</th><th>nur Unit Tests</th><th>Unit + Acceptance Tests</th><th>Vergleich 44e9c5b (Unit / Unit + Acceptance)</th></tr>
+  <tr><td>Line Coverage</td><td class="n">60.8 % (157 von 258)</td><td class="n">86.0 % (222 von 258)</td><td>57.7 % / 83.3 %</td></tr>
+  <tr><td>Branch Coverage</td><td class="n">88.4 % (46 von 52)</td><td class="n">98.0 % (51 von 52)</td><td>86.5 % / 96.1 %</td></tr>
+  <tr><td>Branch Coverage der Fachlogik (Services, Models)</td><td class="n">100 % (46 von 46)</td><td class="n">100 % (46 von 46)</td><td>97.8 % / 97.8 % (45 von 46)</td></tr>
+</table>
+<ul>
+  <li><b>Interpretation:</b> Alle 46 Verzweigungen der Fachlogik laufen schon in den Unit Tests (Testendkriterium ≥ 90 % erfüllt). Die letzte offene war der <code>_ =&gt; throw</code>-Zweig in <code>GetLoanPeriodInDays</code>, neu getestet mit abnormalen Testdaten (TF-052).</li>
+  <li><b>Nicht abgedeckt:</b> Repositories und <code>SeedData</code> sind in den Unit Tests absichtlich Mocks (die Acceptance Tests decken die Repositories ab), <code>SystemDateProvider</code> ist in allen Tests ein Mock bzw. Stub. <code>FindMedium</code> nutzt nur die Weboberfläche; die End-to-End-Tests prüfen sie, Coverlet misst die Webapplikation aber nicht (eigener Prozess). <code>const decimal</code>-Zeilen zählt Coverlet als «nicht ausgeführt», obwohl der Compiler den Wert direkt einsetzt.</li>
+  <li><b>Aussagekraft:</b> Coverage zeigt nur, welcher Code ausgeführt wurde, nicht, ob die Tests einen Fehler bemerken. Ein Test ohne Assert erhöht sie genauso. Darum messen wir zusätzlich den Mutation Score.</li>
+</ul>
+
+<h2>2 Mutation Testing (Stryker)</h2>
+<table>
+  <tr><th>Stand</th><th>Mutation Score</th><th>getötet</th><th>überlebt</th><th>ohne Coverage</th><th>Bemerkung</th></tr>
+  <tr><td>erster Lauf, ohne Einschränkung</td><td class="n">41.88 %</td><td colspan="3">–</td><td>mutiert auch SeedData und Repositories</td></tr>
+  <tr><td>Commit 44e9c5b</td><td class="n">78.41 %</td><td class="n">69</td><td class="n">15</td><td class="n">4</td><td>nur Services und Models</td></tr>
+  <tr><td><b>Commit a5f4e8e (Schlussstand)</b></td><td class="n"><b>81.82 %</b></td><td class="n">72</td><td class="n">15</td><td class="n">1</td><td>nur Services und Models</td></tr>
+</table>
+<p><b>Umfang:</b> <code>stryker-config.json</code> mutiert nur die Fachlogik (<code>Services</code>, <code>Models</code>); <code>SeedData</code> sind nur Testdaten, die Repositories in Unit Tests Mocks. Score = 72 / (72 + 15 + 1). Die neuen Tests töten 3 Mutanten (GetActiveLoans, Loan.IsActive, Meldung bei unbekannter Mediennummer). Von den 15 überlebenden sind 11 geänderte Fehlermeldungen und 3 geänderte Startwerte von Texten.</p>
+<div class="box"><b>Überlebender Mutant 1: <code>if (daysLate &lt;= 0)</code> → <code>if (daysLate &lt; 0)</code> in <code>FeeCalculator.CalculateFee</code>.</b>
+Äquivalenter Mutant: Bei <code>daysLate = 0</code> rechnet der mutierte Code weiter, aber 0 × Tagesansatz ergibt auch CHF 0.00. Das Resultat ist für jede Eingabe gleich, kein Test kann ihn töten (TF-001 prüft genau diesen Grenzwert). <b>Keine Testlücke.</b></div>
+<div class="box"><b>Überlebender Mutant 2: <code>$"Ausleihlimit von {maxLoans} Medien erreicht."</code> → <code>$""</code> in <code>LibraryService.Borrow</code>.</b>
+<code>Assert.Throws&lt;LibraryException&gt;</code> prüft nur die Art der Exception, nicht den Text. <b>Kleine, bewusste Testlücke:</b> Die Webseite zeigt den Text an, A03 verlangt aber nur die Ablehnung. Texte prüfen wir, wo die Anforderung sie verlangt (A09: TF-058, TF-049, TF-061 bis TF-063). Ein Assert auf <code>exception.Message</code> würde ihn töten.</div>
+
+<h2>3 Cyclomatic Complexity von FeeCalculator.CalculateFee</h2>
+<table>
+  <tr><th>Methode</th><th>vor dem Refactoring (Commit 8325b3c)</th><th>nach dem Refactoring (Commit 8e9438e, bis a5f4e8e unverändert)</th></tr>
+  <tr><td><code>CalculateFee</code></td><td class="c">6</td><td class="c">2</td></tr>
+  <tr><td><code>GetDailyFee</code> (neu ausgelagert)</td><td class="c">–</td><td class="c">3</td></tr>
+</table>
+<ul>
+  <li><b>Vorher:</b> 5 verschachtelte <code>if</code> (5 + 1 = 6). «Tage zu spät × Ansatz» stand vier Mal im Code, die Halbierung für Kinder zwei Mal, 1.00, 0.50 und 20.00 als Zahlen. <b>Nachher:</b> Guard Clause <code>if (daysLate &lt;= 0) return 0m;</code>, Tagesansatz in <code>GetDailyFee</code> ausgelagert (<code>?:</code> plus ein <code>if</code> = 3), <code>Math.Min</code> für das Maximum, Konstanten statt Zahlen.</li>
+  <li><b>Clean-Code-Prinzip DRY (Don't Repeat Yourself):</b> Jede Regel (Ansatz pro Medienart, Kinderrabatt, Maximum) steht nur noch an einer Stelle; eine Regeländerung betrifft nur eine Zeile.</li>
+  <li><b>Alle Tests grün:</b> CalculateFee war vorher durch Unit Tests abgesichert (TF-001 bis TF-007), F-05 separat behoben (9ceb6a0). Nach dem Refactoring 99 von 99 Testfällen grün (Unit 76, Acceptance 19, End-to-End 4; am 01.01.2027 auf 8e9438e nachgeprüft), Schlussstand a5f4e8e 120 von 120 (Unit 86, Acceptance 19, End-to-End 15).</li>
+</ul>
+</body>
+</html>
