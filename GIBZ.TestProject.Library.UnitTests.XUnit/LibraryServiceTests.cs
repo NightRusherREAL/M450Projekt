@@ -13,7 +13,7 @@ namespace GIBZ.TestProject.Library.UnitTests.XUnit;
 /// </summary>
 public class LibraryServiceTests
 {
-    #region Variables
+    #region Felder und Konstruktor
     // Nummern, die in den meisten Tests verwendet werden.
     private const int MemberId = 1;
     private const int MediumId = 101;
@@ -701,5 +701,5 @@ public class LibraryServiceTests
         };
         this.mediumRepositoryMock.Setup(r => r.GetAll()).Returns(media);
     }
-}
     #endregion
+}
